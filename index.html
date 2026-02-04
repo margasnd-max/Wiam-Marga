@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Wiam - Une surprise spéciale</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,700;1,700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --champetre-cream: #fdfaf6;
+            --champetre-sage: #6b7d6d; /* Légèrement plus foncé pour le contraste */
+            --champetre-rose: #d4a3a3;
+            --champetre-brown: #3e2723; /* Plus sombre pour une meilleure lecture */
+        }
+
+        body {
+            background-color: var(--champetre-cream);
+            color: var(--champetre-brown);
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(141, 162, 144, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 80% 80%, rgba(212, 163, 163, 0.1) 0%, transparent 20%);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem 2rem;
+            border-radius: 40px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.08);
+            border: 1px solid rgba(141, 162, 144, 0.3);
+            text-align: center;
+            max-width: 550px;
+            width: 92%;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem; /* Plus grand */
+            color: var(--champetre-brown);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem; /* Plus grand */
+            color: var(--champetre-rose);
+            margin-top: 1rem;
+        }
+
+        /* Countdown Style */
+        #countdown-container {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(141, 162, 144, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(141, 162, 144, 0.2);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .timer-unit {
+            display: flex;
+            flex-direction: column;
+            min-width: 60px;
+        }
+
+        .timer-val {
+            font-size: 1.8rem; /* Plus grand */
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+            color: var(--champetre-brown);
+        }
+
+        .timer-label {
+            font-size: 0.8rem; /* Plus lisible */
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--champetre-sage);
+            font-weight: 600;
+        }
+
+        /* Buttons Style */
+        .btn {
+            padding: 1rem 2.8rem; /* Boutons plus imposants */
+            border-radius: 50px;
+            font-size: 1.3rem; /* Texte bouton plus grand */
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: none;
+            font-family: 'Lora', serif;
+        }
+
+        .btn-oui {
+            background-color: var(--champetre-rose);
+            color: white;
+            box-shadow: 0 6px 20px rgba(212, 163, 163, 0.5);
+            z-index: 100;
+        }
+
+        .btn-non {
+            background-color: transparent;
+            color: var(--champetre-sage);
+            border: 2px solid var(--champetre-sage);
+            position: absolute;
+            transition: left 0.2s ease, top 0.2s ease;
+        }
+
+        /* Decorations */
+        .petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .shake { animation: shake 0.5s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5); /* Plus sombre pour focus */
+            backdrop-filter: blur(8px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 450px;
+            width: 85%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <div id="ask-phase">
+            <div id="countdown-container">
+                <span class="text-[12px] tracking-widest uppercase font-bold opacity-70 mb-3 block">Temps restant avant le 14 Février</span>
+                <div class="timer">
+                    <div class="timer-unit"><span class="timer-val" id="d">00</span><span class="timer-label">Jours</span></div>
+                    <div class="timer-unit"><span class="timer-val" id="h">00</span><span class="timer-label">Hrs</span></div>
+                    <div class="timer-unit"><span class="timer-val" id="m">00</span><span class="timer-label">Min</span></div>
+                    <div class="timer-unit"><span class="timer-val" id="s">00</span><span class="timer-label">Sec</span></div>
+                </div>
+            </div>
+
+            <h1 id="title">Wiam...</h1>
+            <p class="subtitle">Acceptes-tu d'être ma Valentine ?</p>
+
+            <div class="flex justify-center items-center mt-16 relative h-32" id="btn-area">
+                <button class="btn btn-oui" id="btn-oui">Oui</button>
+                <button class="btn btn-non" id="btn-non">Non</button>
+            </div>
+        </div>
+
+        <div id="success-phase" class="hidden">
+            <h1 class="text-5xl mb-4">Merveilleux !</h1>
+            <p class="subtitle text-4xl">Mon cœur est comblé.</p>
+            <div class="text-7xl my-6 animate-bounce">❤️</div>
+
+            <!-- Secret Lock -->
+            <div id="lock-container" class="mt-12 cursor-pointer inline-block p-4 hover:bg-rose-50 rounded-2xl transition-colors">
+                <div class="text-6xl" id="lock-icon">🔒</div>
+                <p class="text-[13px] text-gray-500 mt-3 uppercase font-bold tracking-widest">Cadenas Secret du 13 Février</p>
+                <p class="text-sm text-gray-400 italic mt-1">Curieuse hyn ? </p>
+            </div>
+
+            <div class="mt-12 border-t pt-6">
+                <p class="text-xl font-bold text-gray-600 italic">Signé Marga</p>
+                <p class="text-sm text-gray-400 italic mt-3">"Fais pas de bêtises avant 10 jours hyn tsais le mec qui force MDRR"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="lock-modal" onclick="closeModal()">
+        <div class="modal-content text-center" onclick="event.stopPropagation()">
+            <h2 class="text-rose-400 font-bold text-3xl mb-6">Accès Refusé ! 🛑</h2>
+            <p class="text-gray-700 italic text-lg leading-relaxed">
+                "ohh tfq Wiam ?? le mot secret sera déverrouillé uniquement le <strong>13 février</strong>.<br><br>
+                Reviens à ce moment là pour découvrir ce qu'il cache donc tu vas grave attendre !"
+            </p>
+            <button class="mt-10 px-6 py-3 bg-gray-100 rounded-full text-sm font-bold text-gray-500 hover:bg-gray-200 transition-colors" onclick="closeModal()">Je vais attendre...</button>
+        </div>
+    </div>
+
+    <script>
+        const btnOui = document.getElementById('btn-oui');
+        const btnNon = document.getElementById('btn-non');
+        const lockIcon = document.getElementById('lock-icon');
+
+        // --- 1. Countdown ---
+        const vDay = new Date("February 14, 2026 00:00:00").getTime();
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = vDay - now;
+            if (diff <= 0) return;
+            document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById('s').innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // --- 2. Runaway Button ---
+        let scale = 1;
+        function moveButton() {
+            const padding = 60;
+            const maxX = window.innerWidth - btnNon.offsetWidth - padding;
+            const maxY = window.innerHeight - btnNon.offsetHeight - padding;
+            const x = Math.max(padding, Math.random() * maxX);
+            const y = Math.max(padding, Math.random() * maxY);
+            
+            btnNon.style.position = 'fixed';
+            btnNon.style.left = x + 'px';
+            btnNon.style.top = y + 'px';
+
+            scale += 0.25;
+            if (scale < 5) btnOui.style.transform = `scale(${scale})`;
+        }
+        btnNon.addEventListener('mouseover', moveButton);
+        btnNon.addEventListener('touchstart', (e) => { e.preventDefault(); moveButton(); });
+
+        // --- 3. Success Interaction ---
+        btnOui.addEventListener('click', () => {
+            document.getElementById('ask-phase').classList.add('hidden');
+            document.getElementById('success-phase').classList.remove('hidden');
+            document.getElementById('title').innerText = "Ma Valentine...";
+            for(let i=0; i<70; i++) setTimeout(spawnPetal, i * 40);
+        });
+
+        function spawnPetal() {
+            const p = document.createElement('div');
+            p.className = 'petal';
+            p.innerHTML = ['🌸','✨','🤍','🍃','🧸'][Math.floor(Math.random()*5)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '-20px';
+            p.style.fontSize = (Math.random()*25 + 15) + 'px';
+            document.body.appendChild(p);
+            p.animate([{ transform: 'translateY(0) rotate(0deg)', opacity: 1 }, 
+                       { transform: `translateY(110vh) rotate(360deg)`, opacity: 0 }], 
+                      { duration: Math.random()*3000+2500 });
+            setTimeout(() => p.remove(), 5500);
+        }
+
+        // --- 4. Lock Interaction ---
+        document.getElementById('lock-container').addEventListener('click', () => {
+            document.getElementById('lock-container').classList.add('shake');
+            setTimeout(() => {
+                document.getElementById('lock-container').classList.remove('shake');
+                document.getElementById('lock-modal').style.display = 'flex';
+            }, 500);
+        });
+
+        function closeModal() { document.getElementById('lock-modal').style.display = 'none'; }
+    </script>
+</body>
+</html>
